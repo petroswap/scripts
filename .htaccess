@@ -1,3 +1,11 @@
-# Las reglas del raíz ya manejan las extensiones. 
-# Este archivo queda disponible para configuraciones específicas del módulo de utilidades.
 RewriteEngine On
+
+# 1. Seguridad: Impedir el listado de archivos en carpetas
+Options -Indexes
+
+# 2. Router (Front Controller): 
+# Si la petición no corresponde a un archivo real (-f) 
+# ni a un directorio real (-d), enviamos la ruta al index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [L,QSA]
